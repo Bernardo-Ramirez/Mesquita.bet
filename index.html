@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+  <title>SneakerBet VIP</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <style>
+    html {
+      height: auto;
+      min-height: 100%;
+      overflow-y: auto !important;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
+    body {
+      min-height: 100dvh;
+      margin: 0;
+      padding: 0;
+      overflow-y: visible !important;
+      overflow-x: clip;
+      overscroll-behavior-y: auto;
+    }
+    .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+    .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+    
+    /* Esconde scrollbar mantendo funcionalidade de scroll */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Animações suaves */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .page-enter {
+      animation: fadeSlideUp 0.22s ease-out forwards;
+    }
+    @keyframes diceShake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-12deg) scale(1.1); }
+      75% { transform: rotate(12deg) scale(1.1); }
+    }
+    .dice-rolling {
+      animation: diceShake 0.18s infinite;
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-tertiary-fixed-variant": "#5a4300",
+            "secondary": "#edc157",
+            "on-secondary-fixed": "#251a00",
+            "on-surface": "#e2e2e9",
+            "primary": "#cdffdc",
+            "surface-container-high": "#282a2f",
+            "on-surface-variant": "#b9cbbd",
+            "error": "#ffb4ab",
+            "on-primary": "#003920",
+            "primary-fixed-dim": "#00e38f",
+            "inverse-primary": "#006d42",
+            "on-secondary-container": "#fff7ee",
+            "surface-container-highest": "#33353a",
+            "outline-variant": "#3b4a3f",
+            "primary-fixed": "#53ffab",
+            "secondary-fixed-dim": "#edc157",
+            "on-primary-container": "#006b41",
+            "tertiary": "#fff2dc",
+            "error-container": "#93000a",
+            "secondary-container": "#906d00",
+            "on-error": "#690005",
+            "surface": "#111318",
+            "background": "#111318",
+            "primary-container": "#00f59b",
+            "tertiary-fixed-dim": "#edc157",
+            "on-secondary": "#3f2e00",
+            "secondary-fixed": "#ffdf9b",
+            "on-background": "#e2e2e9",
+            "tertiary-fixed": "#ffdf9b",
+            "on-tertiary-fixed": "#251a00",
+            "inverse-on-surface": "#2e3036",
+            "surface-container-low": "#1a1b21",
+            "surface-tint": "#00e38f",
+            "surface-bright": "#37393f",
+            "outline": "#849588",
+            "surface-container": "#1e1f25",
+            "surface-container-lowest": "#0c0e13",
+            "on-primary-fixed": "#002111",
+            "surface-dim": "#111318",
+            "on-tertiary": "#3f2e00",
+            "tertiary-container": "#ffd165",
+            "on-primary-fixed-variant": "#005231",
+            "on-tertiary-container": "#765900",
+            "on-error-container": "#ffdad6",
+            "inverse-surface": "#e2e2e9",
+            "surface-variant": "#33353a",
+            "on-secondary-fixed-variant": "#5b4300"
+          },
+          borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px" },
+          spacing: {
+            "space-lg": "1.5rem",
+            "gutter": "0.75rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "space-xl": "2rem"
+          },
+          fontFamily: {
+            "body-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Space Grotesk"],
+            "label-sm": ["JetBrains Mono"],
+            "label-md": ["JetBrains Mono"],
+            "headline-md": ["Space Grotesk"],
+            "headline-lg": ["Space Grotesk"],
+            "label-lg": ["JetBrains Mono"],
+            "headline-sm": ["Space Grotesk"],
+            "title-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"]
+          },
+          fontSize: {
+            "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+            "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+            "headline-lg-mobile": ["28px", { lineHeight: "34px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.04em", fontWeight: "500" }],
+            "label-md": ["13px", { lineHeight: "18px", letterSpacing: "0.03em", fontWeight: "500" }],
+            "headline-md": ["24px", { lineHeight: "30px", letterSpacing: "-0.015em", fontWeight: "700" }],
+            "headline-lg": ["36px", { lineHeight: "42px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "label-lg": ["16px", { lineHeight: "20px", letterSpacing: "0.02em", fontWeight: "600" }],
+            "headline-sm": ["20px", { lineHeight: "26px", letterSpacing: "-0.01em", fontWeight: "600" }],
+            "title-md": ["16px", { lineHeight: "22px", fontWeight: "600" }],
+            "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body-md">
+
+  <!-- CONTAINER CENTRALIZADO (MELHORA EXPERIÊNCIA NO DESKTOP E MOBILE) -->
+  <div class="max-w-lg mx-auto min-h-[100dvh] bg-surface relative shadow-[0_0_50px_rgba(0,0,0,0.6)]">
+
+    <!-- HEADER FIXO GLOBAL -->
+    <header class="fixed top-0 inset-x-0 z-40 max-w-lg mx-auto bg-surface/85 backdrop-blur-xl pt-safe border-b border-outline-variant/20 shadow-[0_1px_12px_rgba(0,0,0,0.3)]">
+      <div class="h-16 px-margin flex items-center justify-between gap-space-sm">
+        <button onclick="navigateTo('lobby')" class="flex items-center gap-space-sm min-w-0 text-left active:scale-95 transition-transform">
+          <img alt="SneakerBet Logo" class="h-8 w-auto object-contain shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIMECKJcyxPiLduk0id7l3b23QeZ3GGonW9U4ZykJP9Qlhj2UXH8ztlIM_g3O7jMArQdQ72Q6toVFdtbbZx4oJGxiSR1RkaZmMT_3SBgD0PyKnncS-YjcVCTElucYldp2qqcbMcm8hm57QvgoH-TG8XuRF6tIkAdHfsOTZmvFEC4GI2ePknwOCA8sLnoLFG7g78Xk6QwrJN3K7HGaKHqaduh2FJBGaMFsbIaCkq-0"/>
+          <span id="header-page-title" class="font-headline-sm text-headline-sm text-on-surface truncate">Lobby</span>
+        </button>
+        <div class="flex items-center gap-space-xs shrink-0">
+          <div class="flex items-center gap-space-xs bg-surface-container-high px-space-sm py-space-xs rounded-full border border-outline-variant/30">
+            <span class="global-balance font-label-sm text-label-sm text-primary-container font-semibold">R$ 1.250,00</span>
+            <button onclick="navigateTo('carteira', 'depositar')" aria-label="Depósito rápido" class="w-6 h-6 rounded-full bg-primary-container text-on-primary-fixed flex items-center justify-center hover:opacity-90 active:scale-90 transition-all">
+              <span class="material-symbols-outlined text-[16px]">add</span>
+            </button>
+          </div>
+          <button onclick="navigateTo('carteira', 'closet')" class="flex items-center gap-space-xs bg-surface-container-high px-space-sm py-space-xs rounded-full border border-outline-variant/30 hover:bg-surface-bright active:scale-95 transition-all">
+            <span class="material-symbols-outlined text-secondary text-[14px]">inventory_2</span>
+            <span class="global-sneakers font-label-sm text-label-sm text-secondary">3</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL (COM PADDING INFERIOR AMPLO PARA SCROLL COMPLETO) -->
+    <main class="w-full px-margin pt-20 pb-32 bg-surface">
+
+      <!-- ==================== PÁGINA 1: LOBBY ==================== -->
+      <div id="page-lobby" class="app-page page-enter flex flex-col w-full gap-space-lg">
+        <section class="relative w-full rounded-xl overflow-hidden bg-surface-container shadow-xl border border-outline-variant/20">
+          <div class="bg-cover bg-center w-full min-h-[220px] flex flex-col justify-end p-space-md relative" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBegaLUYA1aOlp82__qHIQx0W1adZm_JN5ZmgMyZN-sbGVvrt3mG5cQylVBFGDqXVciW7TrOOb3ES2ZFBjkjZnk7yMA0HrhbMAVg0wKZ_xWDblu2hw3ua7Y2TIYQ6nchLxtrrMu-DJ0NDL3lYbLBIYqoO2D7oYpqHcD_w_AClJ70EBRkPSsdzcGyWj2RR2O8IZK-76tEKV6gg8SpbcpI3OzgVa5WUz2A4REmO_34G0')">
+            <div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/85 to-surface-container-lowest/30"></div>
+            <div class="relative z-10 flex flex-col gap-space-sm">
+              <div class="flex items-center gap-space-xs">
+                <span class="px-space-sm py-space-xs rounded-full bg-tertiary-container text-on-tertiary-fixed font-label-sm text-label-sm uppercase font-bold">Bônus VIP</span>
+                <span class="px-space-sm py-space-xs rounded-full bg-surface-container-high/90 text-primary-container font-label-sm text-label-sm flex items-center gap-space-xs">
+                  <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+                  Drop Garantido
+                </span>
+              </div>
+              <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Bônus Progressivo de Recarga até +100%</h2>
+              <div class="flex items-center gap-space-xs text-primary-container">
+                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">footprint</span>
+                <p class="font-body-md text-body-md font-semibold">Cada vitória = 1 Par de Tênis Exclusivo</p>
+              </div>
+              <div class="pt-space-xs">
+                <button onclick="navigateTo('carteira', 'depositar')" class="w-full sm:w-auto px-space-lg py-space-sm rounded-full bg-primary-container text-on-primary-fixed font-label-lg text-label-lg flex items-center justify-center gap-space-xs shadow-[0_0_20px_rgba(0,245,155,0.3)] active:scale-95 transition-transform" type="button">
+                  <span>Depositar Agora</span>
+                  <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Ticker Ao Vivo -->
+        <section class="w-full rounded-xl bg-surface-container-low px-space-sm py-space-sm flex items-center gap-space-sm overflow-hidden shadow-md border border-outline-variant/15">
+          <div class="flex items-center gap-space-xs shrink-0 px-space-sm py-space-xs rounded-full bg-surface-container-high">
+            <span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+            <span class="font-label-sm text-label-sm text-primary-container uppercase">Ao Vivo</span>
+          </div>
+          <div class="relative flex-1 overflow-hidden min-w-0">
+            <div class="flex items-center gap-space-lg whitespace-nowrap will-change-transform" id="live-ticker">
+              <div class="flex items-center gap-space-xs shrink-0">
+                <span class="material-symbols-outlined text-secondary text-[16px]" style="font-variation-settings: 'FILL' 1;">celebration</span>
+                <span class="font-label-sm text-label-sm text-on-surface"><strong class="text-primary-container">@lucas_sp</strong> ganhou 1x Air Jordan 1 Travis Scott</span>
+              </div>
+              <div class="flex items-center gap-space-xs shrink-0">
+                <span class="material-symbols-outlined text-secondary text-[16px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+                <span class="font-label-sm text-label-sm text-on-surface"><strong class="text-primary-container">@mari_rj</strong> ganhou 1x Yeezy Boost 350</span>
+              </div>
+              <div class="flex items-center gap-space-xs shrink-0">
+                <span class="material-symbols-outlined text-secondary text-[16px]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+                <span class="font-label-sm text-label-sm text-on-surface"><strong class="text-primary-container">@pedro99</strong> ganhou 1x Nike Dunk Panda</span>
+              </div>
+              <div class="flex items-center gap-space-xs shrink-0">
+                <span class="material-symbols-outlined text-secondary text-[16px]" style="font-variation-settings: 'FILL' 1;">celebration</span>
+                <span class="font-label-sm text-label-sm text-on-surface"><strong class="text-primary-container">@lucas_sp</strong> ganhou 1x Air Jordan 1 Travis Scott</span>
+              </div>
+              <div class="flex items-center gap-space-xs shrink-0">
+                <span class="material-symbols-outlined text-secondary text-[16px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+                <span class="font-label-sm text-label-sm text-on-surface"><strong class="text-primary-container">@mari_rj</strong> ganhou 1x Yeezy Boost 350</span>
+              </div>
+              <div class="flex items-center gap-space-xs shrink-0">
+                <span class="material-symbols-outlined text-secondary text-[16px]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+                <span class="font-label-sm text-label-sm text-on-surface"><strong class="text-primary-container">@pedro99</strong> ganhou 1x Nike Dunk Panda</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Jogos em Destaque -->
+        <section class="flex flex-col gap-space-sm">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-space-xs">
+              <span class="material-symbols-outlined text-primary-container text-[22px]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface">Jogos em Destaque</h3>
+            </div>
+            <span class="font-label-sm text-label-sm text-secondary">4 Mesas Ativas</span>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter">
+            <!-- Tigrinho -->
+            <article class="w-full rounded-xl bg-surface-container overflow-hidden shadow-lg flex flex-col justify-between border border-outline-variant/15 hover:border-primary-container/40 transition-colors">
+              <div class="relative h-28 w-full">
+                <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCblqc8-KCtmHWOYlbuN9HLg4tPuMHIR1ZqV_qiPKjjfytBP8a7FvmGFZE9mnqE-F8ij91UGqUw3N-H-eVMxcKciuISFDZz7V4eEYZyz_h-6UshmHuF_EkuOOTWcmwQDToeSGyCMt0A9dWePl4E7Qh8bZe-z7bHW3DjDzG7pAZ-XFtk_eXt0AbjFxHrW37hdl5M0COnFlHRM7cyRUnPoZ6-ncihGu4G86ihhrw1kOA"/>
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
+                <span class="absolute top-space-xs left-space-xs px-space-sm py-space-xs rounded-full bg-tertiary-container text-on-tertiary-fixed font-label-sm text-label-sm font-bold">RTP 97.4%</span>
+              </div>
+              <div class="p-space-sm flex flex-col gap-space-xs flex-1 justify-between">
+                <div class="min-w-0">
+                  <h4 class="font-title-md text-title-md text-on-surface truncate">Tigrinho Sneaker Edition</h4>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Slot 3x3 • Prêmio: 1 Par + até 50x</p>
+                </div>
+                <button onclick="navigateTo('tigrinho')" class="w-full mt-space-xs py-space-xs rounded-full bg-primary-container text-on-primary-fixed font-label-md text-label-md flex items-center justify-center gap-space-xs active:scale-95 transition-transform" type="button">
+                  <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                  <span>Jogar</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Truco -->
+            <article class="w-full rounded-xl bg-surface-container overflow-hidden shadow-lg flex flex-col justify-between border border-outline-variant/15 hover:border-primary-container/40 transition-colors">
+              <div class="relative h-28 w-full">
+                <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxwMg788e5At5AHI-u3Y1YHqT0KDWp6Y_K9L6HAIN5tyJMBCtcVxlCPjOYwgPAw9rmmirJYE_hbPgIc6YZRhLNSoF97d9ywDm-zWEFr64LVzJrFTuc8PpWu4nF8qwnkssIr0RJWDIr4SMTSAhoC0pem40ekraM9XKbwxqbf6nxYQOmq-lAlI6ej2I5RWMWyWwIO2AuEfPc_LE3sd5c2oewLyfpFKx-J1IzBy-TZTM"/>
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
+                <span class="absolute top-space-xs left-space-xs px-space-sm py-space-xs rounded-full bg-surface-container-highest/90 text-primary-container font-label-sm text-label-sm">1v1 AO VIVO</span>
+              </div>
+              <div class="p-space-sm flex flex-col gap-space-xs flex-1 justify-between">
+                <div class="min-w-0">
+                  <h4 class="font-title-md text-title-md text-on-surface truncate">Truco Apostado</h4>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">1v1 Paulista • Prêmio: 1 Par + 2x</p>
+                </div>
+                <button onclick="navigateTo('mesa-vip', 'truco')" class="w-full mt-space-xs py-space-xs rounded-full bg-primary-container text-on-primary-fixed font-label-md text-label-md flex items-center justify-center gap-space-xs active:scale-95 transition-transform" type="button">
+                  <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                  <span>Jogar</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Blackjack -->
+            <article class="w-full rounded-xl bg-surface-container overflow-hidden shadow-lg flex flex-col justify-between border border-outline-variant/15 hover:border-primary-container/40 transition-colors">
+              <div class="relative h-28 w-full">
+                <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXCrjeKGyAx6JTAxkrncCrS_iqhsP8oy5w4xCg_5L9ZqmpEbXlv13UL0yHfl_ngT5EtjKrNDkCqtqTcZ6yDRhj0wb8o6maDMo_Zdpp9ASQFUARyxdvUoewS7uByPPk1D1gXiv9FHQM4QUtqp1WTGnNOBeyEUWSLk6QmnY_gNtly27IMWDpE9lLvLk_IZ-bvCwIxxw8MuMcmNtyBjaLizfLKhzhc293E5gAZNmuCpk"/>
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
+                <span class="absolute top-space-xs left-space-xs px-space-sm py-space-xs rounded-full bg-tertiary-container text-on-tertiary-fixed font-label-sm text-label-sm font-bold">MESA VIP</span>
+              </div>
+              <div class="p-space-sm flex flex-col gap-space-xs flex-1 justify-between">
+                <div class="min-w-0">
+                  <h4 class="font-title-md text-title-md text-on-surface truncate">Blackjack 21 VIP</h4>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Mesa Ao Vivo • Prêmio: 1 Par + 2.5x</p>
+                </div>
+                <button onclick="navigateTo('mesa-vip', 'blackjack')" class="w-full mt-space-xs py-space-xs rounded-full bg-primary-container text-on-primary-fixed font-label-md text-label-md flex items-center justify-center gap-space-xs active:scale-95 transition-transform" type="button">
+                  <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                  <span>Jogar</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Bac Bo -->
+            <article class="w-full rounded-xl bg-surface-container overflow-hidden shadow-lg flex flex-col justify-between border border-outline-variant/15 hover:border-primary-container/40 transition-colors">
+              <div class="relative h-28 w-full">
+                <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOBvO8gvQVVE4MORvMaQHbmYuHGHY3Tt67KeVO6Kwwaz8U0UBKjaaTM2TvdvbYxOY78z2KXL2KqI2QWDj-k3M3_7e9RuAKJaTLTNUBNezyivfDYXbU9ARZ7g_EJ9uDyorGYl2ZrXRfbYilp6jW3F6jyNHGzZB7BjsxVJ0S5MISCbtuApEmgMT5Sf2MCNt5QQGjwhTCvI7RvpiXUonApAXyuyWu2-MX0VNu5gRxTxo"/>
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-container via-transparent to-transparent"></div>
+                <span class="absolute top-space-xs left-space-xs px-space-sm py-space-xs rounded-full bg-surface-container-highest/90 text-primary-container font-label-sm text-label-sm">RTP 98.1%</span>
+              </div>
+              <div class="p-space-sm flex flex-col gap-space-xs flex-1 justify-between">
+                <div class="min-w-0">
+                  <h4 class="font-title-md text-title-md text-on-surface truncate">Bac Bo &amp; Bacará</h4>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Dados &amp; Cartas • Prêmio: 1 Par + 8x</p>
+                </div>
+                <button onclick="navigateTo('mesa-vip', 'bacbo')" class="w-full mt-space-xs py-space-xs rounded-full bg-primary-container text-on-primary-fixed font-label-md text-label-md flex items-center justify-center gap-space-xs active:scale-95 transition-transform" type="button">
+                  <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                  <span>Jogar</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Drops da Semana -->
+        <section class="flex flex-col gap-space-sm">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-space-xs">
+              <span class="material-symbols-outlined text-secondary text-[22px]" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface">Drops da Semana</h3>
+            </div>
+            <button onclick="navigateTo('carteira', 'closet')" class="px-space-sm py-space-xs rounded-full bg-surface-container-high font-label-sm text-label-sm text-secondary hover:bg-surface-bright transition-colors">Ver Closet</button>
+          </div>
+          <div class="flex gap-gutter overflow-x-auto no-scrollbar snap-x pb-space-xs">
+            <article onclick="navigateTo('carteira', 'closet')" class="cursor-pointer w-[72%] shrink-0 snap-start rounded-xl bg-surface-container overflow-hidden shadow-lg flex flex-col border border-outline-variant/15">
+              <div class="relative h-36 w-full bg-surface-container-low">
+                <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJoiLjCFYIOI8dG4bTjlTND6PlgsbsuQ1YfA6X7MoEnXrfNs-ClCs-7Uz2iIgqUy54tU2ohJyNuIQ1wcvt7IQTy0ZcRaGfrHC3VhgHTSQ-Z6NWoLt1GacQz8vL2ckBvk9rNzU3gfGDCUAyTU1iih6SCQsxV-9kGidfrEf8VN9OChM9jvdXxtEIj5e3H1-mfT5lBHibKIy4-R4DFnW2YPuZchwadZ2D4uhbUuMhVrs"/>
+                <span class="absolute top-space-sm right-space-sm px-space-sm py-space-xs rounded-full bg-primary-container text-on-primary-fixed font-label-sm text-label-sm uppercase font-bold">Épico</span>
+              </div>
+              <div class="p-space-sm flex items-center justify-between gap-space-sm">
+                <div class="min-w-0">
+                  <h4 class="font-title-md text-title-md text-on-surface truncate">Nike Air Max 90</h4>
+                  <p class="font-label-sm text-label-sm text-on-surface-variant">Edição Limitada</p>
+                </div>
+                <span class="material-symbols-outlined text-primary-container text-[20px]">arrow_outward</span>
+              </div>
+            </article>
+            <article onclick="navigateTo('carteira', 'closet')" class="cursor-pointer w-[72%] shrink-0 snap-start rounded-xl bg-surface-container overflow-hidden shadow-lg flex flex-col border border-outline-variant/15">
+              <div class="relative h-36 w-full bg-surface-container-low">
+                <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpTMZt3qGwyvJ-ShzdnnufeeQupuE2psz9Dg8jqe6i0sCsTzRA1ZyX8wPSnsOMc4HFidmUBjDqVFZkuvpGPhUIh8vTyRVORFgs5EWuyIYbgTlkILuNl9IMo8xw8WSCE9Y4cQGUZ38BUKoYQLONsxNifdo9emJ5cFYKXyaR_rISLq8_62pqXvdX1rn-5Qfai5_7g6CyM_61-oRo98GGNkXbh9g2SC3XJSHMgVSvzgE"/>
+                <span class="absolute top-space-sm right-space-sm px-space-sm py-space-xs rounded-full bg-tertiary-container text-on-tertiary-fixed font-label-sm text-label-sm uppercase font-bold">Lendário</span>
+              </div>
+              <div class="p-space-sm flex items-center justify-between gap-space-sm">
+                <div class="min-w-0">
+                  <h4 class="font-title-md text-title-md text-on-surface truncate">Jordan 4 Retro</h4>
+                  <p class="font-label-sm text-label-sm text-secondary">Vault Exclusivo</p>
+                </div>
+                <span class="material-symbols-outlined text-secondary text-[20px]">arrow_outward</span>
+              </div>
+            </article>
+            <article onclick="navigateTo('carteira', 'closet')" class="cursor-pointer w-[72%] shrink-0 snap-start rounded-xl bg-surface-container overflow-hidden shadow-lg flex flex-col border border-outline-variant/15">
+              <div class="relative h-36 w-full bg-surface-container-low">
+                <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmjkgRp89k3omzH99jj7YhQfQXGqff1mRikkhp0XxXKSNPRsZRK8xWw9mcHRbCAXuPEUSFILCwholqfYdbgRNTBmRjG-ES2bCT9BDhumerrEfPuvaZVJ-U2qpwsmB05WueCkVEg9Mf2UkeBcnt3k11Bdmanxd1dwY-DnQMMQT1XNairgckhznkNUWphfongvYDEVHL-YkeLUIUw-ZnxbNMhi4y6jDxeg2rZtHmVwY"/>
+                <span class="absolute top-space-sm right-space-sm px-space-sm py-space-xs rounded-full bg-primary-container text-on-primary-fixed font-label-sm text-label-sm uppercase font-bold">Épico</span>
+              </div>
+              <div class="p-space-sm flex items-center justify-between gap-space-sm">
+                <div class="min-w-0">
+                  <h4 class="font-title-md text-title-md text-on-surface truncate">Dunk Low</h4>
+                  <p class="font-label-sm text-label-sm text-on-surface-variant">Drop Semanal</p>
+                </div>
+                <span class="material-symbols-outlined text-primary-container text-[20px]">arrow_outward</span>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== PÁGINA 2: TIGRINHO ==================== -->
+      <div id="page-tigrinho" class="app-page page-enter hidden flex-col w-full gap-space-md">
+        <div class="relative overflow-hidden rounded-xl bg-surface-container-high p-space-md shadow-xl border border-outline-variant/20">
+          <div class="absolute inset-0 bg-gradient-to-br from-primary-container/10 via-transparent to-tertiary-container/10 pointer-events-none"></div>
+          <div class="relative flex items-center justify-between gap-space-sm">
+            <div class="flex flex-col min-w-0">
+              <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Saldo Disponível</span>
+              <span class="global-balance font-headline-md text-headline-md text-primary-container truncate">R$ 1.250,00</span>
+            </div>
+            <div class="flex items-center gap-space-sm bg-surface-container-lowest/90 px-space-md py-space-sm rounded-xl shadow-md shrink-0">
+              <span class="material-symbols-outlined text-secondary text-[22px]" style="font-variation-settings: 'FILL' 1;">steps</span>
+              <div class="flex flex-col">
+                <span class="font-label-sm text-label-sm text-on-surface-variant">Tênis Ganhos</span>
+                <span class="global-sneakers-full font-label-lg text-label-lg text-secondary">3 pares</span>
+              </div>
+            </div>
+          </div>
+          <div class="relative mt-space-md flex items-center justify-between gap-space-xs bg-surface-container-lowest/70 rounded-lg px-space-sm py-space-xs">
+            <div class="flex items-center gap-space-xs"><span class="text-body-sm">👟</span><span class="font-label-sm text-label-sm text-tertiary-container font-bold">10x</span></div>
+            <div class="flex items-center gap-space-xs"><span class="text-body-sm">🐯</span><span class="font-label-sm text-label-sm text-secondary font-bold">5x</span></div>
+            <div class="flex items-center gap-space-xs"><span class="text-body-sm">💎</span><span class="font-label-sm text-label-sm text-primary-container font-bold">5x</span></div>
+            <div class="flex items-center gap-space-xs"><span class="text-body-sm">🪙</span><span class="font-label-sm text-label-sm text-on-surface">2x</span></div>
+            <div class="flex items-center gap-space-xs"><span class="text-body-sm">🔥</span><span class="font-label-sm text-label-sm text-error">2x</span></div>
+          </div>
+        </div>
+
+        <div class="relative rounded-xl bg-surface-container p-space-md shadow-xl overflow-hidden border border-outline-variant/20">
+          <div class="absolute inset-0 bg-gradient-to-b from-tertiary-container/5 via-transparent to-primary-container/5 pointer-events-none"></div>
+          <div class="relative flex items-center justify-between mb-space-sm">
+            <div class="flex items-center gap-space-xs">
+              <span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+              <span class="font-label-sm text-label-sm text-primary-container uppercase">Tigrinho Sneaker VIP</span>
+            </div>
+            <span class="font-label-sm text-label-sm bg-tertiary-container/20 text-tertiary-container px-space-sm py-space-xs rounded-full" id="status-badge">PRONTO PARA GIRAR</span>
+          </div>
+
+          <div class="relative grid grid-cols-3 gap-gutter bg-surface-container-lowest p-space-sm rounded-xl shadow-inner" id="slot-grid">
+            <div class="slot-cell flex items-center justify-center h-20 rounded-lg bg-surface-container-high text-headline-lg transition-all duration-150 select-none shadow-md">👟</div>
+            <div class="slot-cell flex items-center justify-center h-20 rounded-lg bg-surface-container-high text-headline-lg transition-all duration-150 select-none shadow-md">🐯</div>
+            <div class="slot-cell flex items-center justify-center h-20 rounded-lg bg-surface-container-high text-headline-lg transition-all duration-150 select-none shadow-md">💎</div>
+            <div class="slot-cell flex items-center justify-center h-20 rounded-lg bg-surface-container-high text-headline-lg transition-all duration-150 select-none shadow-md">🪙</div>
+            <div class="slot-cell flex items-center justify-center h-20 rounded-lg bg-surface-container-high text-headline-lg transition-all duration-150 select-none shadow-md">👟</div>
+            <div class="slot-cell flex items-center justify-center h-20 rounded-lg bg-surface-container-high text-headline-lg transition-all duration-150 select-none shadow-md">🔥</div>
+            <div class="slot-cell flex items-center justify-center h-20 rounded-lg bg-surface-container-high text-headline-lg transition-all duration-150 select-none shadow-md">💎</div>
+            <div class="slot-cell flex items-center justify-center h-20 rounded-lg bg-surface-container-high text-headline-lg transition-all duration-150 select-none shadow-md">🪙</div>
+            <div class="slot-cell flex items-center justify-center h-20 rounded-lg bg-surface-container-high text-headline-lg transition-all duration-150 select-none shadow-md">🐯</div>
+          </div>
+
+          <div class="relative mt-space-md flex flex-col gap-space-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Valor da Aposta</span>
+              <span class="font-label-md text-label-md text-tertiary-container font-bold" id="current-bet-label">R$ 10,00</span>
+            </div>
+            <div class="grid grid-cols-5 gap-space-xs" id="bet-selector">
+              <button class="bet-btn py-space-sm rounded-lg bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-all active:scale-95" data-bet="5" type="button">R$ 5</button>
+              <button class="bet-btn py-space-sm rounded-lg bg-tertiary-container text-on-tertiary-fixed font-label-sm text-label-sm font-bold shadow-md transition-all active:scale-95" data-bet="10" type="button">R$ 10</button>
+              <button class="bet-btn py-space-sm rounded-lg bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-all active:scale-95" data-bet="25" type="button">R$ 25</button>
+              <button class="bet-btn py-space-sm rounded-lg bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-all active:scale-95" data-bet="50" type="button">R$ 50</button>
+              <button class="bet-btn py-space-sm rounded-lg bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-all active:scale-95" data-bet="100" type="button">R$ 100</button>
+            </div>
+          </div>
+
+          <button class="relative mt-space-md w-full py-space-md rounded-full bg-gradient-to-r from-primary-container via-primary-fixed to-tertiary-container text-on-primary-fixed font-headline-sm text-headline-sm uppercase tracking-wider shadow-[0_0_24px_rgba(0,245,155,0.35)] hover:opacity-95 active:scale-[0.97] transition-all flex items-center justify-center gap-space-sm" id="spin-btn" type="button">
+            <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+            <span id="spin-btn-text">GIRAR (SPIN)</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-space-sm rounded-xl bg-surface-container-low p-space-md shadow-md border border-outline-variant/15">
+          <div class="flex items-center justify-between">
+            <span class="font-title-md text-title-md text-on-surface">Últimas 3 Jogadas</span>
+            <span class="font-label-sm text-label-sm text-on-surface-variant">TEMPO REAL</span>
+          </div>
+          <div class="flex flex-col gap-space-xs" id="history-list">
+            <div class="flex items-center justify-between bg-surface-container rounded-lg px-space-sm py-space-sm">
+              <span class="font-body-sm text-body-sm text-on-surface-variant">Nenhuma jogada ainda. Gire para começar!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== PÁGINA 3: MESA VIP ==================== -->
+      <div id="page-mesa-vip" class="app-page page-enter hidden flex-col w-full gap-space-md">
+        <div class="flex items-center justify-between bg-surface-container rounded-xl p-space-sm shadow-md border border-outline-variant/20">
+          <div class="flex items-center gap-space-sm min-w-0">
+            <div class="w-10 h-10 rounded-lg bg-secondary/20 flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span class="font-label-sm text-label-sm text-on-surface-variant">SALDO VIP</span>
+              <span class="global-balance font-label-lg text-label-lg text-primary-container truncate">R$ 1.250,00</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-space-sm bg-surface-container-high px-space-md py-space-xs rounded-full shrink-0">
+            <span class="material-symbols-outlined text-secondary text-[18px]" style="font-variation-settings: 'FILL' 1;">steps</span>
+            <div class="flex flex-col">
+              <span class="font-label-sm text-label-sm text-on-surface-variant leading-none">TÊNIS GANHOS</span>
+              <span class="global-sneakers-full font-label-md text-label-md text-secondary leading-tight">3 pares</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-space-xs bg-surface-container-low p-space-xs rounded-xl shadow-sm">
+          <button class="vip-tab-btn py-space-sm px-space-xs rounded-lg font-label-sm text-label-sm text-center transition-all bg-primary-container text-on-primary-fixed font-bold shadow-md" data-vip-tab="blackjack" type="button">Blackjack 21</button>
+          <button class="vip-tab-btn py-space-sm px-space-xs rounded-lg font-label-sm text-label-sm text-center transition-all bg-transparent text-on-surface-variant hover:text-on-surface" data-vip-tab="truco" type="button">Truco Apostado</button>
+          <button class="vip-tab-btn py-space-sm px-space-xs rounded-lg font-label-sm text-label-sm text-center transition-all bg-transparent text-on-surface-variant hover:text-on-surface" data-vip-tab="bacbo" type="button">Bac Bo / Bacará</button>
+        </div>
+
+        <div class="bg-gradient-to-br from-secondary/50 via-secondary/15 to-secondary/50 p-[2px] rounded-xl shadow-[0_0_28px_rgba(237,193,87,0.16)]">
+          <div class="bg-surface-container-lowest rounded-xl p-space-md flex flex-col gap-space-md relative overflow-hidden">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-space-xs">
+                <span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+                <span class="font-label-sm text-label-sm text-secondary uppercase" id="table-mode-label">MESA VIP • BLACKJACK 21</span>
+              </div>
+              <span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container-high px-space-sm py-space-xs rounded-full">APOSTA: R$ 50</span>
+            </div>
+
+            <!-- Blackjack -->
+            <div class="vip-mode-panel flex flex-col gap-space-md" id="vip-panel-blackjack">
+              <div class="bg-surface-container-low rounded-xl p-space-md flex flex-col gap-space-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant">CASA (DEALER)</span>
+                  <span class="font-label-md text-label-md text-secondary bg-surface-container-high px-space-sm py-space-xs rounded-full" id="bj-dealer-score">0 pts</span>
+                </div>
+                <div class="flex flex-wrap gap-space-sm min-h-[76px] items-center" id="bj-dealer-cards">
+                  <div class="w-12 h-16 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface-variant font-label-md text-label-md">?</div>
+                </div>
+              </div>
+              <div class="bg-surface-container-low rounded-xl p-space-md flex flex-col gap-space-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-label-sm text-label-sm text-primary-container">SUAS CARTAS</span>
+                  <span class="font-label-md text-label-md text-primary-container bg-surface-container-high px-space-sm py-space-xs rounded-full" id="bj-player-score">0 pts</span>
+                </div>
+                <div class="flex flex-wrap gap-space-sm min-h-[76px] items-center" id="bj-player-cards">
+                  <div class="w-12 h-16 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface-variant font-label-md text-label-md">?</div>
+                </div>
+              </div>
+              <div class="text-center font-body-md text-body-md text-on-surface-variant py-space-xs" id="bj-status">Toque em Apostar R$ 50 para iniciar a rodada.</div>
+              <div class="flex flex-col gap-space-sm">
+                <button class="w-full py-space-md rounded-full bg-primary-container text-on-primary-fixed font-label-lg text-label-lg shadow-[0_0_20px_rgba(0,245,155,0.25)] active:scale-95 transition-transform" id="bj-bet-btn" type="button">Apostar R$ 50</button>
+                <div class="grid grid-cols-3 gap-space-sm hidden" id="bj-actions">
+                  <button class="py-space-sm px-space-xs rounded-full bg-primary-container text-on-primary-fixed font-label-sm text-label-sm font-bold active:scale-95 transition-transform" id="bj-hit-btn" type="button">Pedir Carta</button>
+                  <button class="py-space-sm px-space-xs rounded-full bg-secondary text-on-secondary font-label-sm text-label-sm font-bold active:scale-95 transition-transform" id="bj-stand-btn" type="button">Parar</button>
+                  <button class="py-space-sm px-space-xs rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm active:scale-95 transition-transform" id="bj-double-btn" type="button">Dobrar</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Truco -->
+            <div class="vip-mode-panel hidden flex flex-col gap-space-md" id="vip-panel-truco">
+              <div class="flex items-center justify-between bg-surface-container-low rounded-xl p-space-sm">
+                <div class="flex flex-col">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant">PLACAR DA QUEDA</span>
+                  <span class="font-label-md text-label-md text-on-surface" id="truco-round-score">Você 0 x 0 Bot</span>
+                </div>
+                <div class="flex flex-col items-end">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant">VALENDO</span>
+                  <span class="font-label-md text-label-md text-secondary font-bold" id="truco-points-val">1 pt (R$ 50)</span>
+                </div>
+              </div>
+              <div class="bg-surface-container-low rounded-xl p-space-md flex flex-col gap-space-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-label-sm text-label-sm text-on-surface-variant">MESA (CARTA VIRADA &amp; DUELO)</span>
+                  <span class="font-label-sm text-label-sm text-secondary bg-surface-container-high px-space-sm py-space-xs rounded-full">Vira: 7♦</span>
+                </div>
+                <div class="grid grid-cols-2 gap-space-sm items-center py-space-xs">
+                  <div class="flex flex-col items-center gap-space-xs bg-surface-container rounded-lg p-space-sm">
+                    <span class="font-label-sm text-label-sm text-on-surface-variant">BOT JOGOU</span>
+                    <div class="w-14 h-20 rounded-lg bg-surface-container-high flex items-center justify-center font-label-lg text-label-lg text-on-surface-variant" id="truco-bot-played">?</div>
+                  </div>
+                  <div class="flex flex-col items-center gap-space-xs bg-surface-container rounded-lg p-space-sm">
+                    <span class="font-label-sm text-label-sm text-primary-container">VOCÊ JOGOU</span>
+                    <div class="w-14 h-20 rounded-lg bg-surface-container-high flex items-center justify-center font-label-lg text-label-lg text-primary-container" id="truco-player-played">?</div>
+                  </div>
+                </div>
+              </div>
+              <div class="bg-surface-container-low rounded-xl p-space-md flex flex-col gap-space-sm">
+                <span class="font-label-sm text-label-sm text-primary-container">SUAS 3 CARTAS (MANILHAS EM DOURADO)</span>
+                <div class="grid grid-cols-3 gap-space-sm" id="truco-hand"></div>
+              </div>
+              <div class="text-center font-body-md text-body-md text-on-surface-variant" id="truco-status">Escolha uma carta para jogar ou peça Truco!</div>
+              <div class="grid grid-cols-3 gap-space-sm">
+                <button class="py-space-sm px-space-xs rounded-full bg-primary-container text-on-primary-fixed font-label-sm text-label-sm font-bold active:scale-95 transition-transform" id="truco-play-btn" type="button">Jogar Carta</button>
+                <button class="py-space-sm px-space-xs rounded-full bg-secondary text-on-secondary font-label-sm text-label-sm font-bold active:scale-95 transition-transform" id="truco-raise-btn" type="button">TRUCO! (3 pts)</button>
+                <button class="py-space-sm px-space-xs rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm active:scale-95 transition-transform" id="truco-fold-btn" type="button">Correr</button>
+              </div>
+            </div>
+
+            <!-- Bac Bo -->
+            <div class="vip-mode-panel hidden flex flex-col gap-space-md" id="vip-panel-bacbo">
+              <div class="grid grid-cols-3 gap-space-sm">
+                <button class="bacbo-pick-btn py-space-sm px-space-xs rounded-xl bg-primary-container text-on-primary-fixed font-label-md text-label-md font-bold flex flex-col items-center gap-space-xs transition-all" data-bacbo-pick="player" type="button"><span>Player</span><span class="font-label-sm text-label-sm opacity-80">2x</span></button>
+                <button class="bacbo-pick-btn py-space-sm px-space-xs rounded-xl bg-surface-container-high text-on-surface font-label-md text-label-md flex flex-col items-center gap-space-xs transition-all" data-bacbo-pick="banker" type="button"><span>Banker</span><span class="font-label-sm text-label-sm text-secondary">2x</span></button>
+                <button class="bacbo-pick-btn py-space-sm px-space-xs rounded-xl bg-surface-container-high text-on-surface font-label-md text-label-md flex flex-col items-center gap-space-xs transition-all" data-bacbo-pick="empate" type="button"><span>Empate</span><span class="font-label-sm text-label-sm text-secondary">8x</span></button>
+              </div>
+              <div class="grid grid-cols-2 gap-space-sm">
+                <div class="bg-surface-container-low rounded-xl p-space-md flex flex-col items-center gap-space-sm">
+                  <span class="font-label-sm text-label-sm text-primary-container">DADOS PLAYER</span>
+                  <div class="flex gap-space-sm">
+                    <div class="bacbo-die w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center font-headline-sm text-headline-sm text-primary-container" id="bacbo-p-d1">-</div>
+                    <div class="bacbo-die w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center font-headline-sm text-headline-sm text-primary-container" id="bacbo-p-d2">-</div>
+                  </div>
+                  <span class="font-label-md text-label-md text-on-surface" id="bacbo-p-total">Total: 0</span>
+                </div>
+                <div class="bg-surface-container-low rounded-xl p-space-md flex flex-col items-center gap-space-sm">
+                  <span class="font-label-sm text-label-sm text-secondary">DADOS BANKER</span>
+                  <div class="flex gap-space-sm">
+                    <div class="bacbo-die w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center font-headline-sm text-headline-sm text-secondary" id="bacbo-b-d1">-</div>
+                    <div class="bacbo-die w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center font-headline-sm text-headline-sm text-secondary" id="bacbo-b-d2">-</div>
+                  </div>
+                  <span class="font-label-md text-label-md text-on-surface" id="bacbo-b-total">Total: 0</span>
+                </div>
+              </div>
+              <div class="text-center font-body-md text-body-md text-on-surface-variant" id="bacbo-status">Escolha Player, Banker ou Empate e role os dados!</div>
+              <button class="w-full py-space-md rounded-full bg-secondary text-on-secondary font-label-lg text-label-lg shadow-[0_0_20px_rgba(237,193,87,0.25)] active:scale-95 transition-transform" id="bacbo-roll-btn" type="button">Rolar Dados / Virar Cartas (R$ 50)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Banner Vitória VIP -->
+        <div class="hidden bg-surface-container-high rounded-xl p-space-md shadow-xl flex items-center gap-space-md relative overflow-hidden border border-secondary/40" id="win-banner">
+          <img class="w-20 h-20 rounded-lg object-cover shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTZzsYiQCFCwmU97_I1H-uyntj-Nm-nrLLyFibnGHnafx0RE-muk0_glDGRk1pbeZrUsfDdvhuN85IvWrVDSAcYgITyCfwBkx74Ys3CqkXXEUjjg8PdJXp0Egvjn0_OLW4WrhTVDbZpGyz11PPmUrjWJJrccMzpbjw9wDjJpgWir00eWNd7JMCKKDF-vKi3_sW_6xZ2g6pIXkvG-wc2rOy5s7SDe8daz2Sk_eqn8c"/>
+          <div class="flex flex-col gap-space-xs min-w-0 flex-1">
+            <div class="flex items-center gap-space-xs">
+              <span class="material-symbols-outlined text-secondary text-[18px]" style="font-variation-settings: 'FILL' 1;">emoji_events</span>
+              <span class="font-label-sm text-label-sm text-secondary">CONQUISTA DESBLOQUEADA!</span>
+            </div>
+            <span class="font-title-md text-title-md text-primary-container truncate" id="win-banner-title">Vitória VIP! +R$ 100,00</span>
+            <span class="font-body-sm text-body-sm text-on-surface">+1 Par de Tênis exclusivo adicionado ao seu cofre.</span>
+          </div>
+          <button aria-label="Fechar banner" class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant shrink-0" id="win-banner-close" type="button">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== PÁGINA 4: CARTEIRA ==================== -->
+      <div id="page-carteira" class="app-page page-enter hidden flex-col w-full gap-space-md">
+        <div class="relative overflow-hidden rounded-xl bg-surface-container-low p-space-md shadow-md border border-outline-variant/20">
+          <div class="absolute -right-6 -top-6 h-28 w-28 rounded-full bg-primary-container/10 blur-2xl pointer-events-none"></div>
+          <div class="flex items-center justify-between gap-space-sm">
+            <div class="flex flex-col min-w-0">
+              <span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Saldo Disponível</span>
+              <div class="flex items-baseline gap-space-xs mt-space-xs">
+                <span class="global-balance font-headline-lg-mobile text-headline-lg-mobile text-primary-container tabular-nums">R$ 1.250,00</span>
+              </div>
+            </div>
+            <div class="flex flex-col items-end shrink-0">
+              <span class="inline-flex items-center gap-1 rounded-full bg-secondary-container/30 px-space-sm py-space-xs font-label-sm text-label-sm text-secondary">
+                <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+                VIP • PIX Instantâneo
+              </span>
+              <span class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs" id="closet-count-badge">3 pares no closet</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-space-xs rounded-xl bg-surface-container-low p-1 shadow-sm" role="tablist">
+          <button class="wallet-tab-btn flex items-center justify-center gap-1.5 rounded-lg py-2.5 px-2 font-label-sm text-label-sm bg-primary-container text-on-primary-fixed font-bold transition-all active:scale-95" data-wallet-tab="depositar" type="button">
+            <span class="material-symbols-outlined text-[16px]">add_card</span>
+            <span>Depositar</span>
+          </button>
+          <button class="wallet-tab-btn flex items-center justify-center gap-1.5 rounded-lg py-2.5 px-2 font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-all active:scale-95" data-wallet-tab="sacar" type="button">
+            <span class="material-symbols-outlined text-[16px]">qr_code_2</span>
+            <span>Sacar (PIX)</span>
+          </button>
+          <button class="wallet-tab-btn flex items-center justify-center gap-1.5 rounded-lg py-2.5 px-2 font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-all active:scale-95" data-wallet-tab="closet" type="button">
+            <span class="material-symbols-outlined text-[16px]">inventory_2</span>
+            <span id="tab-closet-label">Closet (3)</span>
+          </button>
+        </div>
+
+        <div class="hidden items-center gap-space-sm rounded-xl bg-primary-container/15 px-space-md py-space-sm text-primary-container shadow-md transition-all border border-primary-container/30" id="wallet-toast">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+          <span class="font-body-sm text-body-sm font-semibold" id="wallet-toast-msg"></span>
+        </div>
+
+        <!-- Aba Depositar -->
+        <section class="wallet-tab-panel flex flex-col gap-space-md" id="wallet-panel-depositar">
+          <div class="rounded-xl bg-surface-container p-space-md shadow-md flex flex-col gap-space-sm border border-outline-variant/15">
+            <div class="flex items-center justify-between">
+              <label class="font-title-md text-title-md text-on-surface" for="deposit-input">Valor do Depósito</label>
+              <span class="font-label-sm text-label-sm text-primary-container">Mín. R$ 20,00</span>
+            </div>
+            <div class="relative flex items-center rounded-lg bg-surface-container-lowest px-space-md py-3">
+              <span class="font-label-lg text-label-lg text-on-surface-variant mr-2">R$</span>
+              <input class="w-full bg-transparent font-headline-md text-headline-md text-on-surface focus:outline-none tabular-nums" id="deposit-input" min="20" placeholder="0,00" step="10" type="number" value="250"/>
+            </div>
+            <div class="grid grid-cols-5 gap-space-xs pt-space-xs">
+              <button class="quick-amt-btn rounded-full bg-surface-container-high py-1.5 font-label-sm text-label-sm text-on-surface hover:bg-surface-bright transition-all active:scale-95" data-amount="50" type="button">R$ 50</button>
+              <button class="quick-amt-btn rounded-full bg-surface-container-high py-1.5 font-label-sm text-label-sm text-on-surface hover:bg-surface-bright transition-all active:scale-95" data-amount="100" type="button">R$ 100</button>
+              <button class="quick-amt-btn rounded-full bg-primary-container text-on-primary-fixed font-bold py-1.5 font-label-sm text-label-sm transition-all active:scale-95" data-amount="250" type="button">R$ 250</button>
+              <button class="quick-amt-btn rounded-full bg-surface-container-high py-1.5 font-label-sm text-label-sm text-on-surface hover:bg-surface-bright transition-all active:scale-95" data-amount="500" type="button">R$ 500</button>
+              <button class="quick-amt-btn rounded-full bg-surface-container-high py-1.5 font-label-sm text-label-sm text-on-surface hover:bg-surface-bright transition-all active:scale-95" data-amount="1000" type="button">R$ 1k</button>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-surface-container p-space-md shadow-md flex flex-col gap-space-sm border border-outline-variant/15">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-space-xs">
+                <span class="material-symbols-outlined text-secondary text-[18px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+                <span class="font-title-md text-title-md text-on-surface">Bônus Progressivo</span>
+              </div>
+              <span class="rounded-full bg-secondary-container/40 px-space-sm py-0.5 font-label-sm text-label-sm text-secondary font-bold" id="bonus-tier-badge">+50% ATIVO</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-surface-container-lowest overflow-hidden">
+              <div class="h-full rounded-full bg-gradient-to-r from-primary-container to-secondary transition-all duration-300" id="bonus-progress-bar" style="width: 60%;"></div>
+            </div>
+            <div class="grid grid-cols-5 gap-1 pt-space-xs text-center">
+              <div class="bonus-tier-pill rounded-lg bg-surface-container-low p-1.5 flex flex-col items-center transition-all" data-tier="50"><span class="font-label-sm text-label-sm text-on-surface-variant">R$ 50</span><span class="font-label-sm text-label-sm text-primary-container font-bold">+15%</span></div>
+              <div class="bonus-tier-pill rounded-lg bg-surface-container-low p-1.5 flex flex-col items-center transition-all" data-tier="100"><span class="font-label-sm text-label-sm text-on-surface-variant">R$ 100</span><span class="font-label-sm text-label-sm text-primary-container font-bold">+30%</span></div>
+              <div class="bonus-tier-pill rounded-lg bg-secondary-container/30 p-1.5 flex flex-col items-center transition-all" data-tier="250"><span class="font-label-sm text-label-sm text-on-surface">R$ 250</span><span class="font-label-sm text-label-sm text-secondary font-bold">+50%</span></div>
+              <div class="bonus-tier-pill rounded-lg bg-surface-container-low p-1.5 flex flex-col items-center transition-all" data-tier="500"><span class="font-label-sm text-label-sm text-on-surface-variant">R$ 500</span><span class="font-label-sm text-label-sm text-primary-container font-bold">+75%</span></div>
+              <div class="bonus-tier-pill rounded-lg bg-surface-container-low p-1.5 flex flex-col items-center transition-all" data-tier="1000"><span class="font-label-sm text-label-sm text-on-surface-variant">R$ 1k+</span><span class="font-label-sm text-label-sm text-secondary font-bold">+100%</span></div>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-surface-container-high p-space-md shadow-md flex flex-col gap-space-sm border border-outline-variant/20">
+            <div class="flex items-center justify-between"><span class="font-body-md text-body-md text-on-surface-variant">Valor do Depósito</span><span class="font-label-md text-label-md text-on-surface tabular-nums" id="summary-deposit">R$ 250,00</span></div>
+            <div class="flex items-center justify-between"><span class="font-body-md text-body-md text-on-surface-variant">Bônus Ganho (<span id="summary-bonus-pct">50%</span>)</span><span class="font-label-md text-label-md text-secondary tabular-nums" id="summary-bonus-val">+ R$ 125,00</span></div>
+            <div class="h-px w-full bg-surface-container-lowest my-1"></div>
+            <div class="flex items-center justify-between"><span class="font-title-md text-title-md text-on-surface">Total Creditado</span><span class="font-headline-sm text-headline-sm text-primary-container tabular-nums" id="summary-total">R$ 375,00</span></div>
+            <button class="mt-space-xs w-full rounded-full bg-primary-container py-3.5 font-title-md text-title-md text-on-primary-fixed font-bold shadow-lg hover:opacity-95 transition-all active:scale-95 flex items-center justify-center gap-space-xs" id="btn-confirm-deposit" type="button">
+              <span class="material-symbols-outlined text-[20px]">qr_code_2</span>
+              <span>Confirmar Depósito PIX</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Aba Sacar -->
+        <section class="wallet-tab-panel hidden flex-col gap-space-md" id="wallet-panel-sacar">
+          <div class="rounded-xl bg-surface-container p-space-md shadow-md flex flex-col gap-space-md border border-outline-variant/15">
+            <div class="flex flex-col gap-space-xs">
+              <div class="flex items-center justify-between">
+                <label class="font-title-md text-title-md text-on-surface" for="withdraw-input">Valor do Saque</label>
+                <button class="font-label-sm text-label-sm text-primary-container hover:underline" id="btn-max-withdraw" type="button">Usar Máximo</button>
+              </div>
+              <div class="relative flex items-center rounded-lg bg-surface-container-lowest px-space-md py-3">
+                <span class="font-label-lg text-label-lg text-on-surface-variant mr-2">R$</span>
+                <input class="w-full bg-transparent font-headline-md text-headline-md text-on-surface focus:outline-none tabular-nums" id="withdraw-input" min="10" placeholder="0,00" step="10" type="number" value="200"/>
+              </div>
+            </div>
+            <div class="flex flex-col gap-space-xs">
+              <label class="font-title-md text-title-md text-on-surface" for="pix-key-input">Chave PIX de Destino</label>
+              <div class="relative flex items-center rounded-lg bg-surface-container-lowest px-space-md py-3">
+                <span class="material-symbols-outlined text-primary-container text-[20px] mr-2">key</span>
+                <input class="w-full bg-transparent font-body-md text-body-md text-on-surface focus:outline-none" id="pix-key-input" placeholder="CPF, E-mail, Celular ou Aleatória" type="text" value="sneakerhead@pix.com.br"/>
+              </div>
+            </div>
+          </div>
+          <div class="rounded-xl bg-surface-container-high p-space-md shadow-md flex flex-col gap-space-sm border border-outline-variant/20">
+            <div class="flex items-center justify-between"><span class="font-body-md text-body-md text-on-surface-variant">Valor Solicitado</span><span class="font-label-md text-label-md text-on-surface tabular-nums" id="withdraw-summary-req">R$ 200,00</span></div>
+            <div class="flex items-center justify-between"><span class="font-body-md text-body-md text-on-surface-variant">Taxa da Casa (0,01%)</span><span class="font-label-md text-label-md text-error tabular-nums" id="withdraw-summary-fee">- R$ 0,02</span></div>
+            <div class="h-px w-full bg-surface-container-lowest my-1"></div>
+            <div class="flex items-center justify-between"><span class="font-title-md text-title-md text-on-surface">Valor Líquido via PIX</span><span class="font-headline-sm text-headline-sm text-primary-container tabular-nums" id="withdraw-summary-net">R$ 199,98</span></div>
+            <button class="mt-space-xs w-full rounded-full bg-primary-container py-3.5 font-title-md text-title-md text-on-primary-fixed font-bold shadow-lg hover:opacity-95 transition-all active:scale-95 flex items-center justify-center gap-space-xs" id="btn-confirm-withdraw" type="button">
+              <span class="material-symbols-outlined text-[20px]">send_money</span>
+              <span>Sacar Agora</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Aba Closet -->
+        <section class="wallet-tab-panel hidden flex-col gap-space-md" id="wallet-panel-closet">
+          <div class="flex flex-col gap-space-md" id="closet-list"></div>
+          <div class="hidden flex-col items-center justify-center rounded-xl bg-surface-container p-space-xl text-center gap-space-sm" id="closet-empty">
+            <span class="material-symbols-outlined text-[40px] text-on-surface-variant">inventory_2</span>
+            <p class="font-title-md text-title-md text-on-surface">Closet vazio</p>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">Ganhe novos pares nas apostas do Tigrinho ou Mesa VIP!</p>
+          </div>
+        </section>
+      </div>
+
+    </main>
+
+    <!-- MODAL DE VITÓRIA DO TIGRINHO -->
+    <div class="fixed inset-0 z-50 hidden items-center justify-center bg-surface-container-lowest/85 backdrop-blur-md p-margin" id="win-modal">
+      <div class="relative w-full max-w-sm rounded-xl bg-surface-container-high p-space-lg shadow-[0_0_40px_rgba(0,245,155,0.3)] flex flex-col items-center text-center gap-space-md overflow-hidden border border-primary-container/40">
+        <div class="absolute inset-0 bg-gradient-to-b from-primary-container/15 via-transparent to-tertiary-container/15 pointer-events-none"></div>
+        <div class="relative w-16 h-16 rounded-full bg-primary-container/20 flex items-center justify-center text-headline-lg animate-bounce">🏆</div>
+        <div class="relative flex flex-col gap-space-xs">
+          <span class="font-label-sm text-label-sm text-primary-container uppercase">Jackpot SneakerBet</span>
+          <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-tertiary-container">VITÓRIA!</h2>
+          <p class="font-body-md text-body-md text-on-surface" id="win-modal-message"></p>
+        </div>
+        <button class="relative w-full py-space-sm rounded-full bg-primary-container text-on-primary-fixed font-title-md text-title-md shadow-[0_0_20px_rgba(0,245,155,0.3)] active:scale-95 transition-transform" id="close-modal-btn" type="button">
+          Resgatar &amp; Continuar
+        </button>
+      </div>
+    </div>
+
+    <!-- BARRA DE NAVEGAÇÃO INFERIOR CONECTADA -->
+    <nav class="fixed bottom-0 inset-x-0 z-40 max-w-lg mx-auto pb-safe bg-surface-container-low/95 backdrop-blur-xl border-t border-outline-variant/20 shadow-[0_-4px_20px_rgba(0,0,0,0.4)]">
+      <div class="flex justify-around items-center h-16 px-space-sm">
+        <button onclick="navigateTo('lobby')" data-nav="lobby" class="nav-item flex flex-col items-center justify-center gap-space-xs min-w-[56px] min-h-[44px] px-space-sm transition-colors text-primary-container font-bold">
+          <span class="material-symbols-outlined">home</span>
+          <span class="font-label-sm text-label-sm">Lobby</span>
+        </button>
+        <button onclick="navigateTo('tigrinho')" data-nav="tigrinho" class="nav-item flex flex-col items-center justify-center gap-space-xs min-w-[56px] min-h-[44px] px-space-sm text-on-surface-variant hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined">local_fire_department</span>
+          <span class="font-label-sm text-label-sm">Tigrinho</span>
+        </button>
+        <button onclick="navigateTo('mesa-vip')" data-nav="mesa-vip" class="nav-item flex flex-col items-center justify-center gap-space-xs min-w-[56px] min-h-[44px] px-space-sm text-on-surface-variant hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined">casino</span>
+          <span class="font-label-sm text-label-sm">Mesa VIP</span>
+        </button>
+        <button onclick="navigateTo('carteira')" data-nav="carteira" class="nav-item flex flex-col items-center justify-center gap-space-xs min-w-[56px] min-h-[44px] px-space-sm text-on-surface-variant hover:text-on-surface transition-colors">
+          <span class="material-symbols-outlined">account_balance_wallet</span>
+          <span class="font-label-sm text-label-sm">Carteira</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    // ==================== ESTADO GLOBAL COM PERSISTÊNCIA ====================
+    const DEFAULT_CLOSET = [
+      {
+        id: 'init-1',
+        name: 'Air Jordan 1 Travis Scott',
+        tag: 'Raro • Tam 41',
+        tagStyle: 'bg-secondary-container/30 text-secondary',
+        value: 450,
+        img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDzTiz4563kvm-XwaSxoryIcHkqHY6njhsICXIcId4YmjV9pCfPe_Njd6bwJ7CDdJ23Ezvp7BUjkdc3q57FOhZ6EoumDJdBPdeM_9W0Um4XZ6dhaXgOq0uOpO7-UkKn6ndr1lSsG5G1OEDSUcLZtoCjRjZBPRcterS9IcJDAvIZButaHeuaYMRXsTcAhVaFy4FiMFu2kZxzfWDBwKxgXNvwR-HUbspp2YJZITF7MVc'
+      },
+      {
+        id: 'init-2',
+        name: 'Nike Dunk Low Panda',
+        tag: 'Clássico • Tam 40',
+        tagStyle: 'bg-primary-container/15 text-primary-container',
+        value: 380,
+        img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBUMsOg9mT1y-Pgt3Ci_AFhDtDQoJZOEYbYmNwZkgC8J8SjB4GzAZgVYGfKL2pJP5CBWGHBk2ybG34cKcrSOPq4SLjCM_byJtmD16NQVQS_fcEZz5SzafR7dICf9cAL0NTPeY5OBw_PvrNTejb5p14SuF0VVK3GLjbaez-a3wmMs8QpaUDRbIXxtLRDVHRO7YEzwpFUPqzGKjGTlrMQ-YBuoF8H3bYMHmAYGHktj20'
+      },
+      {
+        id: 'init-3',
+        name: 'Yeezy Boost 350 V2',
+        tag: 'VIP • Tam 42',
+        tagStyle: 'bg-secondary-container/30 text-secondary',
+        value: 520,
+        img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuC7ihmejmZ0vJso1gxCK0fe0X8ueMe5tNT6sVbgdI7reNhn-CSECJZ6qQSKfHFO0MhNndjY9EMHVDXL8Ex43ox-gNyHW1fHp8ooyI_sGuYiw_dIkR1TNvOLqqGiuwZS5T-dewX5MUeHAWVIJCuky5VkAqKJGc8UehLceAgMcDh4aH9YYh8Rupjnp7RWaqNZsaiprB8GRbu_0bMR15EMoyrSlJe0U65gO2i7GlYN-jE'
+      }
+    ];
+
+    let appState = {
+      balance: 1250.00,
+      closet: [...DEFAULT_CLOSET]
+    };
+
+    try {
+      const saved = localStorage.getItem('sneakerbet_state_v1');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (typeof parsed.balance === 'number' && Array.isArray(parsed.closet)) {
+          appState = parsed;
+        }
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem('sneakerbet_state_v1', JSON.stringify(appState));
+      } catch (e) {}
+    }
+
+    function formatBRL(val) {
+      return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function syncGlobalUI() {
+      saveState();
+      const count = appState.closet.length;
+      document.querySelectorAll('.global-balance').forEach(el => el.textContent = formatBRL(appState.balance));
+      document.querySelectorAll('.global-sneakers').forEach(el => el.textContent = count);
+      
+      const sneakerText = `${count} ${count === 1 ? 'par' : 'pares'}`;
+      document.querySelectorAll('.global-sneakers-full').forEach(el => el.textContent = sneakerText);
+
+      const closetBadge = document.getElementById('closet-count-badge');
+      const tabClosetLabel = document.getElementById('tab-closet-label');
+      if (closetBadge) closetBadge.textContent = `${count} ${count === 1 ? 'par no closet' : 'pares no closet'}`;
+      if (tabClosetLabel) tabClosetLabel.textContent = `Closet (${count})`;
+      
+      renderCloset();
+    }
+
+    function addSneakerToCloset(name, value = 450) {
+      appState.closet.unshift({
+        id: 'drop-' + Date.now(),
+        name,
+        tag: 'Novo Drop • Tam 41',
+        tagStyle: 'bg-secondary-container/30 text-secondary',
+        value,
+        img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCTZzsYiQCFCwmU97_I1H-uyntj-Nm-nrLLyFibnGHnafx0RE-muk0_glDGRk1pbeZrUsfDdvhuN85IvWrVDSAcYgITyCfwBkx74Ys3CqkXXEUjjg8PdJXp0Egvjn0_OLW4WrhTVDbZpGyz11PPmUrjWJJrccMzpbjw9wDjJpgWir00eWNd7JMCKKDF-vKi3_sW_6xZ2g6pIXkvG-wc2rOy5s7SDe8daz2Sk_eqn8c'
+      });
+      syncGlobalUI();
+    }
+
+    function renderCloset() {
+      const list = document.getElementById('closet-list');
+      const emptyBox = document.getElementById('closet-empty');
+      if (!list || !emptyBox) return;
+
+      if (appState.closet.length === 0) {
+        list.innerHTML = '';
+        emptyBox.classList.remove('hidden');
+        emptyBox.classList.add('flex');
+        return;
+      }
+
+      emptyBox.classList.add('hidden');
+      emptyBox.classList.remove('flex');
+
+      list.innerHTML = appState.closet.map(item => `
+        <div class="sneaker-card rounded-xl bg-surface-container p-space-md shadow-md flex flex-col gap-space-sm border border-outline-variant/15">
+          <div class="flex items-center gap-space-md">
+            <img class="w-20 h-20 rounded-lg object-cover bg-surface-container-lowest shrink-0" src="${item.img}"/>
+            <div class="flex flex-col min-w-0 flex-1">
+              <span class="inline-flex self-start rounded-full ${item.tagStyle} px-2 py-0.5 font-label-sm text-label-sm mb-1">${item.tag}</span>
+              <h3 class="font-title-md text-title-md text-on-surface truncate">${item.name}</h3>
+              <span class="font-label-md text-label-md text-primary-container mt-0.5">Valor: ${formatBRL(item.value)}</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-space-xs pt-space-xs">
+            <button onclick="handleDeliverSneaker('${item.id}')" class="rounded-full bg-surface-container-high py-2 px-3 font-label-sm text-label-sm text-on-surface hover:bg-surface-bright transition-all active:scale-95" type="button">Solicitar Entrega</button>
+            <button onclick="handleConvertSneaker('${item.id}')" class="rounded-full bg-primary-container py-2 px-3 font-label-sm text-label-sm text-on-primary-fixed font-bold hover:opacity-95 transition-all active:scale-95" type="button">Converter (${formatBRL(item.value)})</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.handleDeliverSneaker = function(id) {
+      const idx = appState.closet.findIndex(i => i.id === id);
+      if (idx === -1) return;
+      const item = appState.closet.splice(idx, 1)[0];
+      syncGlobalUI();
+      showToast('Entrega solicitada para ' + item.name + '!');
+    };
+
+    window.handleConvertSneaker = function(id) {
+      const idx = appState.closet.findIndex(i => i.id === id);
+      if (idx === -1) return;
+      const item = appState.closet.splice(idx, 1)[0];
+      appState.balance += item.value;
+      syncGlobalUI();
+      showToast(item.name + ' convertido em ' + formatBRL(item.value) + '!');
+    };
+
+    // ==================== ROTEADOR ENTRE PÁGINAS ====================
+    const pageTitles = {
+      'lobby': 'Lobby',
+      'tigrinho': 'Tigrinho',
+      'mesa-vip': 'Mesa VIP',
+      'carteira': 'Carteira'
+    };
+
+    function navigateTo(pageId, subTab = null) {
+      document.querySelectorAll('.app-page').forEach(p => {
+        p.classList.add('hidden');
+        p.classList.remove('flex');
+      });
+      const targetPage = document.getElementById('page-' + pageId);
+      if (targetPage) {
+        targetPage.classList.remove('hidden');
+        targetPage.classList.add('flex');
+        // Reinicia animação de entrada
+        targetPage.classList.remove('page-enter');
+        void targetPage.offsetWidth;
+        targetPage.classList.add('page-enter');
+      }
+
+      document.getElementById('header-page-title').textContent = pageTitles[pageId] || 'SneakerBet';
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        if (btn.dataset.nav === pageId) {
+          btn.classList.add('text-primary-container', 'font-bold');
+          btn.classList.remove('text-on-surface-variant');
+        } else {
+          btn.classList.remove('text-primary-container', 'font-bold');
+          btn.classList.add('text-on-surface-variant');
+        }
+      });
+
+      if (pageId === 'mesa-vip' && subTab) {
+        const vipBtn = document.querySelector(`.vip-tab-btn[data-vip-tab="${subTab}"]`);
+        if (vipBtn) vipBtn.click();
+      }
+      if (pageId === 'carteira' && subTab) {
+        const walletBtn = document.querySelector(`.wallet-tab-btn[data-wallet-tab="${subTab}"]`);
+        if (walletBtn) walletBtn.click();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== 1. SCRIPT TICKER (LOBBY) ====================
+    (function () {
+      const ticker = document.getElementById('live-ticker');
+      if (!ticker) return;
+      let offset = 0, paused = false;
+      ticker.addEventListener('pointerenter', () => paused = true);
+      ticker.addEventListener('pointerleave', () => paused = false);
+      function step() {
+        if (!paused) {
+          offset += 0.6;
+          const halfWidth = ticker.scrollWidth / 2;
+          if (halfWidth > 0 && offset >= halfWidth) offset = 0;
+          ticker.style.transform = `translateX(-${offset}px)`;
+        }
+        requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    })();
+
+    // ==================== 2. SCRIPT TIGRINHO ====================
+    (function () {
+      let currentBet = 10, isSpinning = false;
+      const history = [];
+      const symbols = [
+        { icon: '👟', mult: 10, weight: 14 },
+        { icon: '🐯', mult: 5, weight: 18 },
+        { icon: '💎', mult: 5, weight: 20 },
+        { icon: '🪙', mult: 2, weight: 24 },
+        { icon: '🔥', mult: 2, weight: 24 }
+      ];
+      const sneakerPrizes = ['Air Jordan 1 Retro High', 'Nike Dunk Low Panda', 'Yeezy Boost 350 V2', 'Travis Scott x Air Jordan 1', 'New Balance 550 Gold'];
+
+      const betLabelEl = document.getElementById('current-bet-label');
+      const statusBadgeEl = document.getElementById('status-badge');
+      const spinBtn = document.getElementById('spin-btn');
+      const spinBtnText = document.getElementById('spin-btn-text');
+      const cells = Array.from(document.querySelectorAll('.slot-cell'));
+      const betButtons = Array.from(document.querySelectorAll('.bet-btn'));
+      const historyListEl = document.getElementById('history-list');
+      const winModal = document.getElementById('win-modal');
+      const winModalMsg = document.getElementById('win-modal-message');
+
+      function pickWeightedSymbol() {
+        const total = symbols.reduce((acc, s) => acc + s.weight, 0);
+        let r = Math.random() * total;
+        for (const s of symbols) { if (r < s.weight) return s; r -= s.weight; }
+        return symbols[0];
+      }
+
+      function renderHistory() {
+        if (!history.length) return;
+        historyListEl.innerHTML = history.slice(0, 3).map(item => `
+          <div class="flex items-center justify-between bg-surface-container rounded-lg px-space-sm py-space-sm">
+            <div class="flex items-center gap-space-sm min-w-0">
+              <span class="text-body-md">${item.win ? '🏆' : '🎲'}</span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-body-sm text-body-sm text-on-surface truncate">${item.label}</span>
+                <span class="font-label-sm text-label-sm text-on-surface-variant">Aposta ${formatBRL(item.bet)}</span>
+              </div>
+            </div>
+            <span class="font-label-md text-label-md shrink-0 ${item.win ? 'text-primary-container' : 'text-error'}">
+              ${item.win ? '+' + formatBRL(item.prize) : '-' + formatBRL(item.bet)}
+            </span>
+          </div>
+        `).join('');
+      }
+
+      betButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (isSpinning) return;
+          currentBet = Number(btn.dataset.bet);
+          betButtons.forEach(b => b.className = 'bet-btn py-space-sm rounded-lg bg-surface-container-high text-on-surface font-label-sm text-label-sm transition-all active:scale-95');
+          btn.className = 'bet-btn py-space-sm rounded-lg bg-tertiary-container text-on-tertiary-fixed font-label-sm text-label-sm font-bold shadow-md transition-all active:scale-95';
+          betLabelEl.textContent = formatBRL(currentBet);
+        });
+      });
+
+      function checkWin(grid) {
+        const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+        let bestMult = 0, winningCells = [];
+        for (const line of lines) {
+          const [a, b, c] = line;
+          if (grid[a].icon === grid[b].icon && grid[b].icon === grid[c].icon && grid[a].mult > bestMult) {
+            bestMult = grid[a].mult;
+            winningCells = line;
+          }
+        }
+        return { bestMult, winningCells };
+      }
+
+      spinBtn.addEventListener('click', () => {
+        if (isSpinning) return;
+        if (appState.balance < currentBet) {
+          statusBadgeEl.textContent = 'SALDO INSUFICIENTE';
+          statusBadgeEl.className = 'font-label-sm text-label-sm bg-error-container text-on-error-container px-space-sm py-space-xs rounded-full';
+          return;
+        }
+        isSpinning = true;
+        appState.balance -= currentBet;
+        syncGlobalUI();
+
+        statusBadgeEl.textContent = 'GIRANDO...';
+        statusBadgeEl.className = 'font-label-sm text-label-sm bg-primary-container/20 text-primary-container px-space-sm py-space-xs rounded-full animate-pulse';
+        spinBtnText.textContent = 'SORTEANDO...';
+
+        const finalGrid = Array.from({ length: 9 }, () => pickWeightedSymbol());
+        const lockedCols = [false, false, false];
+
+        cells.forEach(cell => {
+          cell.classList.remove('bg-primary-container/30', 'scale-105');
+          cell.classList.add('bg-surface-container-high', 'animate-pulse');
+        });
+
+        const spinInterval = setInterval(() => {
+          cells.forEach((cell, idx) => {
+            const col = idx % 3;
+            if (!lockedCols[col]) {
+              cell.textContent = symbols[Math.floor(Math.random() * symbols.length)].icon;
+            }
+          });
+        }, 75);
+
+        // Para cada coluna sequencialmente (efeito cassino)
+        [0, 1, 2].forEach(col => {
+          setTimeout(() => {
+            lockedCols[col] = true;
+            [0, 1, 2].forEach(row => {
+              const idx = row * 3 + col;
+              cells[idx].classList.remove('animate-pulse');
+              cells[idx].textContent = finalGrid[idx].icon;
+            });
+          }, 450 + col * 250);
+        });
+
+        setTimeout(() => {
+          clearInterval(spinInterval);
+          const { bestMult, winningCells } = checkWin(finalGrid);
+          if (bestMult > 0) {
+            const prize = currentBet * bestMult;
+            appState.balance += prize;
+            const wonSneaker = sneakerPrizes[Math.floor(Math.random() * sneakerPrizes.length)];
+            addSneakerToCloset(wonSneaker, 450);
+
+            winningCells.forEach(idx => {
+              cells[idx].classList.remove('bg-surface-container-high');
+              cells[idx].classList.add('bg-primary-container/30', 'scale-105');
+            });
+
+            statusBadgeEl.textContent = `VITÓRIA ${bestMult}x!`;
+            statusBadgeEl.className = 'font-label-sm text-label-sm bg-primary-container text-on-primary-fixed font-bold px-space-sm py-space-xs rounded-full';
+            history.unshift({ win: true, bet: currentBet, prize, label: `Multiplicador ${bestMult}x + ${wonSneaker}` });
+
+            winModalMsg.textContent = `VITÓRIA! Você ganhou ${formatBRL(prize)} + 1 Par de Tênis (${wonSneaker})!`;
+            winModal.classList.remove('hidden');
+            winModal.classList.add('flex');
+          } else {
+            statusBadgeEl.textContent = 'TENTE NOVAMENTE';
+            statusBadgeEl.className = 'font-label-sm text-label-sm bg-surface-container-high text-on-surface-variant px-space-sm py-space-xs rounded-full';
+            history.unshift({ win: false, bet: currentBet, prize: 0, label: 'Sem combinação desta vez' });
+          }
+
+          syncGlobalUI();
+          renderHistory();
+          isSpinning = false;
+          spinBtnText.textContent = 'GIRAR (SPIN)';
+        }, 1050);
+      });
+
+      document.getElementById('close-modal-btn').addEventListener('click', () => {
+        winModal.classList.add('hidden');
+        winModal.classList.remove('flex');
+      });
+    })();
+
+    // ==================== 3. SCRIPT MESA VIP ====================
+    (function () {
+      const winBanner = document.getElementById('win-banner');
+      const winBannerTitle = document.getElementById('win-banner-title');
+      const tableModeLabel = document.getElementById('table-mode-label');
+
+      function triggerWin(prizeAmount, label) {
+        appState.balance += prizeAmount;
+        addSneakerToCloset('Air Jordan VIP Edition', 500);
+        winBannerTitle.textContent = (label || 'Vitória VIP!') + ' +' + formatBRL(prizeAmount);
+        winBanner.classList.remove('hidden');
+      }
+
+      document.getElementById('win-banner-close').addEventListener('click', () => winBanner.classList.add('hidden'));
+
+      const tabBtns = document.querySelectorAll('.vip-tab-btn');
+      const panels = {
+        blackjack: document.getElementById('vip-panel-blackjack'),
+        truco: document.getElementById('vip-panel-truco'),
+        bacbo: document.getElementById('vip-panel-bacbo')
+      };
+      const modeNames = {
+        blackjack: 'MESA VIP • BLACKJACK 21',
+        truco: 'MESA VIP • TRUCO APOSTADO',
+        bacbo: 'MESA VIP • BAC BO / BACARÁ'
+      };
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.vipTab;
+          tabBtns.forEach(b => {
+            b.classList.remove('bg-primary-container', 'text-on-primary-fixed', 'font-bold', 'shadow-md');
+            b.classList.add('bg-transparent', 'text-on-surface-variant');
+          });
+          btn.classList.add('bg-primary-container', 'text-on-primary-fixed', 'font-bold', 'shadow-md');
+          btn.classList.remove('bg-transparent', 'text-on-surface-variant');
+          Object.keys(panels).forEach(k => panels[k].classList.toggle('hidden', k !== target));
+          tableModeLabel.textContent = modeNames[target];
+        });
+      });
+
+      // Blackjack
+      const suits = ['♠', '♥', '♦', '♣'], ranks = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+      const drawCard = () => ({ r: ranks[Math.floor(Math.random()*ranks.length)], s: suits[Math.floor(Math.random()*suits.length)] });
+      function calcBJScore(hand) {
+        let total = 0, aces = 0;
+        hand.forEach(c => {
+          if (c.r === 'A') { aces++; total += 11; }
+          else if (['J','Q','K'].includes(c.r)) total += 10;
+          else total += parseInt(c.r, 10);
+        });
+        while (total > 21 && aces > 0) { total -= 10; aces--; }
+        return total;
+      }
+      function renderBJCards(container, hand, hideSecond) {
+        container.innerHTML = '';
+        hand.forEach((c, idx) => {
+          const cardEl = document.createElement('div');
+          const isRed = c.s === '♥' || c.s === '♦';
+          if (hideSecond && idx === 1) {
+            cardEl.className = 'w-12 h-16 rounded-lg bg-surface-container-highest flex items-center justify-center font-label-md text-label-md text-secondary shadow-sm';
+            cardEl.textContent = '?';
+          } else {
+            cardEl.className = 'w-12 h-16 rounded-lg bg-surface-container-high flex flex-col items-center justify-center font-label-md text-label-md shadow-sm ' + (isRed ? 'text-error' : 'text-on-surface');
+            cardEl.innerHTML = `<span>${c.r}</span><span>${c.s}</span>`;
+          }
+          container.appendChild(cardEl);
+        });
+      }
+
+      let bjPlayer = [], bjDealer = [], bjBet = 50, bjActive = false;
+      const bjDealerCardsEl = document.getElementById('bj-dealer-cards');
+      const bjPlayerCardsEl = document.getElementById('bj-player-cards');
+      const bjDealerScoreEl = document.getElementById('bj-dealer-score');
+      const bjPlayerScoreEl = document.getElementById('bj-player-score');
+      const bjStatusEl = document.getElementById('bj-status');
+      const bjBetBtn = document.getElementById('bj-bet-btn');
+      const bjActionsEl = document.getElementById('bj-actions');
+
+      function endBJ(message, prize) {
+        bjActive = false;
+        bjActionsEl.classList.add('hidden');
+        bjBetBtn.classList.remove('hidden');
+        renderBJCards(bjDealerCardsEl, bjDealer, false);
+        bjDealerScoreEl.textContent = calcBJScore(bjDealer) + ' pts';
+        bjStatusEl.textContent = message;
+        if (prize > 0) triggerWin(prize, 'Blackjack 21!');
+      }
+
+      bjBetBtn.addEventListener('click', () => {
+        if (appState.balance < 50) { bjStatusEl.textContent = 'Saldo insuficiente para apostar R$ 50.'; return; }
+        bjBet = 50;
+        appState.balance -= bjBet;
+        syncGlobalUI();
+        bjActive = true;
+        bjPlayer = [drawCard(), drawCard()];
+        bjDealer = [drawCard(), drawCard()];
+        renderBJCards(bjPlayerCardsEl, bjPlayer, false);
+        renderBJCards(bjDealerCardsEl, bjDealer, true);
+        const pScore = calcBJScore(bjPlayer);
+        bjPlayerScoreEl.textContent = pScore + ' pts';
+        bjDealerScoreEl.textContent = '? pts';
+        bjBetBtn.classList.add('hidden');
+        bjActionsEl.classList.remove('hidden');
+        bjStatusEl.textContent = 'Sua vez! Peça carta, pare ou dobre.';
+        if (pScore === 21) endBJ('Blackjack natural! Você venceu!', bjBet * 2.5);
+      });
+
+      document.getElementById('bj-hit-btn').addEventListener('click', () => {
+        if (!bjActive) return;
+        bjPlayer.push(drawCard());
+        renderBJCards(bjPlayerCardsEl, bjPlayer, false);
+        const pScore = calcBJScore(bjPlayer);
+        bjPlayerScoreEl.textContent = pScore + ' pts';
+        if (pScore > 21) endBJ(`Estourou (${pScore} pts)! A Casa venceu.`, 0);
+        else if (pScore === 21) document.getElementById('bj-stand-btn').click();
+      });
+
+      document.getElementById('bj-stand-btn').addEventListener('click', () => {
+        if (!bjActive) return;
+        while (calcBJScore(bjDealer) < 17) bjDealer.push(drawCard());
+        const pScore = calcBJScore(bjPlayer), dScore = calcBJScore(bjDealer);
+        if (dScore > 21 || pScore > dScore) endBJ(`Você venceu! (${pScore} vs ${dScore})`, bjBet * 2);
+        else if (pScore === dScore) { appState.balance += bjBet; syncGlobalUI(); endBJ('Empate! Aposta devolvida.', 0); }
+        else endBJ(`A Casa venceu (${dScore} vs ${pScore}).`, 0);
+      });
+
+      document.getElementById('bj-double-btn').addEventListener('click', () => {
+        if (!bjActive) return;
+        if (appState.balance < bjBet) { bjStatusEl.textContent = 'Saldo insuficiente para dobrar.'; return; }
+        appState.balance -= bjBet;
+        bjBet *= 2;
+        syncGlobalUI();
+        bjPlayer.push(drawCard());
+        renderBJCards(bjPlayerCardsEl, bjPlayer, false);
+        const pScore = calcBJScore(bjPlayer);
+        bjPlayerScoreEl.textContent = pScore + ' pts';
+        if (pScore > 21) endBJ(`Estourou ao dobrar (${pScore} pts)!`, 0);
+        else document.getElementById('bj-stand-btn').click();
+      });
+
+      // Truco
+      const trucoHandEl = document.getElementById('truco-hand');
+      const trucoRoundScoreEl = document.getElementById('truco-round-score');
+      const trucoPointsValEl = document.getElementById('truco-points-val');
+      const trucoBotPlayedEl = document.getElementById('truco-bot-played');
+      const trucoPlayerPlayedEl = document.getElementById('truco-player-played');
+      const trucoStatusEl = document.getElementById('truco-status');
+
+      const trucoDeck = [
+        { label: '4♣', power: 14, manilha: true }, { label: '7♥', power: 13, manilha: true },
+        { label: 'A♠', power: 12, manilha: true }, { label: '7♦', power: 11, manilha: true },
+        { label: '3♠', power: 10, manilha: false }, { label: '2♥', power: 9, manilha: false },
+        { label: 'A♦', power: 8, manilha: false }, { label: 'K♣', power: 7, manilha: false },
+        { label: 'J♠', power: 6, manilha: false }, { label: 'Q♥', power: 5, manilha: false }
+      ];
+      let trucoPlayerHand = [], trucoSelectedIdx = 0, trucoPlayerPts = 0, trucoBotPts = 0, trucoMultiplier = 1;
+
+      function initTrucoRound() {
+        trucoPlayerHand = [...trucoDeck].sort(() => Math.random() - 0.5).slice(0, 3);
+        trucoSelectedIdx = 0; trucoPlayerPts = 0; trucoBotPts = 0; trucoMultiplier = 1;
+        trucoBotPlayedEl.textContent = '?'; trucoPlayerPlayedEl.textContent = '?';
+        trucoPointsValEl.textContent = '1 pt (R$ 50)';
+        trucoRoundScoreEl.textContent = 'Você 0 x 0 Bot';
+        trucoStatusEl.textContent = 'Selecione uma carta e clique em Jogar Carta!';
+        renderTrucoHand();
+      }
+
+      function renderTrucoHand() {
+        trucoHandEl.innerHTML = '';
+        trucoPlayerHand.forEach((card, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isSelected = idx === trucoSelectedIdx;
+          btn.className = 'py-space-md rounded-xl flex flex-col items-center justify-center font-label-lg text-label-lg transition-all ' +
+            (card.manilha ? 'bg-secondary/20 text-secondary ' : 'bg-surface-container-high text-on-surface ') +
+            (isSelected ? 'shadow-[0_0_16px_rgba(0,245,155,0.35)] scale-105 ring-1 ring-primary-container' : 'opacity-80');
+          btn.innerHTML = `<span>${card.label}</span>${card.manilha ? '<span class="font-label-sm text-label-sm">MANILHA</span>' : ''}`;
+          btn.addEventListener('click', () => { trucoSelectedIdx = idx; renderTrucoHand(); });
+          trucoHandEl.appendChild(btn);
+        });
+      }
+
+      document.getElementById('truco-play-btn').addEventListener('click', () => {
+        if (!trucoPlayerHand.length) { initTrucoRound(); return; }
+        const pCard = trucoPlayerHand.splice(trucoSelectedIdx, 1)[0];
+        trucoSelectedIdx = 0;
+        const bCard = trucoDeck[Math.floor(Math.random() * trucoDeck.length)];
+        trucoPlayerPlayedEl.textContent = pCard.label;
+        trucoBotPlayedEl.textContent = bCard.label;
+
+        if (pCard.power >= bCard.power) { trucoPlayerPts++; trucoStatusEl.textContent = `Você ganhou a mão com ${pCard.label}!`; }
+        else { trucoBotPts++; trucoStatusEl.textContent = `Bot venceu a mão com ${bCard.label}.`; }
+
+        trucoRoundScoreEl.textContent = `Você ${trucoPlayerPts} x ${trucoBotPts} Bot`;
+        renderTrucoHand();
+
+        if (trucoPlayerPts >= 2) {
+          trucoStatusEl.textContent = 'Você venceu a queda de Truco!';
+          triggerWin(50 * trucoMultiplier, 'Truco Vencido!');
+          setTimeout(initTrucoRound, 1400);
+        } else if (trucoBotPts >= 2 || !trucoPlayerHand.length) {
+          trucoStatusEl.textContent = 'Bot levou a queda! Nova rodada iniciada.';
+          setTimeout(initTrucoRound, 1400);
+        }
+      });
+
+      document.getElementById('truco-raise-btn').addEventListener('click', () => {
+        trucoMultiplier = 3;
+        trucoPointsValEl.textContent = '3 pts (R$ 150)';
+        trucoStatusEl.textContent = 'TRUCO PEDIDO! Agora vale R$ 150!';
+      });
+      document.getElementById('truco-fold-btn').addEventListener('click', () => {
+        trucoStatusEl.textContent = 'Você correu. Nova mão distribuída!';
+        setTimeout(initTrucoRound, 800);
+      });
+      initTrucoRound();
+
+      // Bac Bo com animação de dados
+      let bacboPick = 'player', bacboRolling = false;
+      const bacboPickBtns = document.querySelectorAll('.bacbo-pick-btn');
+      const bacboStatusEl = document.getElementById('bacbo-status');
+
+      bacboPickBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          bacboPick = btn.dataset.bacboPick;
+          bacboPickBtns.forEach(b => {
+            b.classList.remove('bg-primary-container', 'text-on-primary-fixed', 'font-bold');
+            b.classList.add('bg-surface-container-high', 'text-on-surface');
+          });
+          btn.classList.add('bg-primary-container', 'text-on-primary-fixed', 'font-bold');
+          btn.classList.remove('bg-surface-container-high', 'text-on-surface');
+        });
+      });
+
+      document.getElementById('bacbo-roll-btn').addEventListener('click', () => {
+        if (bacboRolling) return;
+        if (appState.balance < 50) { bacboStatusEl.textContent = 'Saldo insuficiente para apostar R$ 50.'; return; }
+        bacboRolling = true;
+        appState.balance -= 50;
+        syncGlobalUI();
+
+        const diceEls = document.querySelectorAll('.bacbo-die');
+        diceEls.forEach(d => d.classList.add('dice-rolling'));
+        bacboStatusEl.textContent = 'Rolando os dados...';
+
+        setTimeout(() => {
+          diceEls.forEach(d => d.classList.remove('dice-rolling'));
+          const pd1 = Math.floor(Math.random()*6)+1, pd2 = Math.floor(Math.random()*6)+1;
+          const bd1 = Math.floor(Math.random()*6)+1, bd2 = Math.floor(Math.random()*6)+1;
+          const pTotal = pd1 + pd2, bTotal = bd1 + bd2;
+
+          document.getElementById('bacbo-p-d1').textContent = pd1;
+          document.getElementById('bacbo-p-d2').textContent = pd2;
+          document.getElementById('bacbo-p-total').textContent = 'Total: ' + pTotal;
+          document.getElementById('bacbo-b-d1').textContent = bd1;
+          document.getElementById('bacbo-b-d2').textContent = bd2;
+          document.getElementById('bacbo-b-total').textContent = 'Total: ' + bTotal;
+
+          let winner = pTotal > bTotal ? 'player' : (bTotal > pTotal ? 'banker' : 'empate');
+          if (winner === bacboPick) {
+            const prize = winner === 'empate' ? 400 : 100;
+            bacboStatusEl.textContent = `Deu ${winner.toUpperCase()}! Você acertou!`;
+            triggerWin(prize, 'Bac Bo VIP!');
+          } else {
+            bacboStatusEl.textContent = `Deu ${winner.toUpperCase()} (${pTotal} x ${bTotal}). Tente novamente!`;
+          }
+          bacboRolling = false;
+        }, 500);
+      });
+    })();
+
+    // ==================== 4. SCRIPT CARTEIRA ====================
+    const toastEl = document.getElementById('wallet-toast');
+    const toastMsgEl = document.getElementById('wallet-toast-msg');
+    function showToast(msg) {
+      toastMsgEl.textContent = msg;
+      toastEl.classList.remove('hidden');
+      toastEl.classList.add('flex');
+      setTimeout(() => { toastEl.classList.add('hidden'); toastEl.classList.remove('flex'); }, 3500);
+    }
+
+    (function () {
+      const tabBtns = document.querySelectorAll('.wallet-tab-btn');
+      const tabPanels = document.querySelectorAll('.wallet-tab-panel');
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-wallet-tab');
+          tabBtns.forEach(b => {
+            b.classList.remove('bg-primary-container', 'text-on-primary-fixed', 'font-bold');
+            b.classList.add('text-on-surface-variant');
+          });
+          btn.classList.add('bg-primary-container', 'text-on-primary-fixed', 'font-bold');
+          btn.classList.remove('text-on-surface-variant');
+          tabPanels.forEach(p => {
+            p.classList.toggle('hidden', p.id !== 'wallet-panel-' + target);
+            p.classList.toggle('flex', p.id === 'wallet-panel-' + target);
+          });
+        });
+      });
+
+      const depositInput = document.getElementById('deposit-input');
+      const quickBtns = document.querySelectorAll('.quick-amt-btn');
+      const getBonusPct = val => val >= 1000 ? 100 : val >= 500 ? 75 : val >= 250 ? 50 : val >= 100 ? 30 : val >= 50 ? 15 : 0;
+
+      function updateDepositUI() {
+        const val = Math.max(0, parseFloat(depositInput.value) || 0);
+        const pct = getBonusPct(val);
+        const bonusVal = val * (pct / 100);
+        document.getElementById('summary-deposit').textContent = formatBRL(val);
+        document.getElementById('summary-bonus-pct').textContent = pct + '%';
+        document.getElementById('summary-bonus-val').textContent = '+ ' + formatBRL(bonusVal);
+        document.getElementById('summary-total').textContent = formatBRL(val + bonusVal);
+        document.getElementById('bonus-tier-badge').textContent = pct > 0 ? `+${pct}% ATIVO` : 'SEM BÔNUS';
+        document.getElementById('bonus-progress-bar').style.width = Math.min(100, (val / 1000) * 100) + '%';
+      }
+
+      depositInput.addEventListener('input', () => {
+        quickBtns.forEach(b => {
+          b.classList.remove('bg-primary-container', 'text-on-primary-fixed', 'font-bold');
+          b.classList.add('bg-surface-container-high', 'text-on-surface');
+        });
+        updateDepositUI();
+      });
+
+      quickBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          depositInput.value = btn.getAttribute('data-amount');
+          quickBtns.forEach(b => {
+            b.classList.remove('bg-primary-container', 'text-on-primary-fixed', 'font-bold');
+            b.classList.add('bg-surface-container-high', 'text-on-surface');
+          });
+          btn.classList.add('bg-primary-container', 'text-on-primary-fixed', 'font-bold');
+          btn.classList.remove('bg-surface-container-high', 'text-on-surface');
+          updateDepositUI();
+        });
+      });
+
+      document.getElementById('btn-confirm-deposit').addEventListener('click', () => {
+        const val = parseFloat(depositInput.value) || 0;
+        if (val < 20) { showToast('Valor mínimo de depósito é R$ 20,00.'); return; }
+        const total = val + (val * getBonusPct(val) / 100);
+        appState.balance += total;
+        syncGlobalUI();
+        showToast('Depósito PIX confirmado! +' + formatBRL(total) + ' creditado.');
+      });
+
+      const withdrawInput = document.getElementById('withdraw-input');
+      function updateWithdrawUI() {
+        const val = Math.max(0, parseFloat(withdrawInput.value) || 0);
+        const fee = val * 0.0001;
+        document.getElementById('withdraw-summary-req').textContent = formatBRL(val);
+        document.getElementById('withdraw-summary-fee').textContent = '- ' + formatBRL(fee);
+        document.getElementById('withdraw-summary-net').textContent = formatBRL(Math.max(0, val - fee));
+      }
+      withdrawInput.addEventListener('input', updateWithdrawUI);
+      document.getElementById('btn-max-withdraw').addEventListener('click', () => {
+        withdrawInput.value = appState.balance.toFixed(2);
+        updateWithdrawUI();
+      });
+
+      document.getElementById('btn-confirm-withdraw').addEventListener('click', () => {
+        const val = parseFloat(withdrawInput.value) || 0;
+        const pixKey = document.getElementById('pix-key-input').value.trim();
+        if (val < 10) { showToast('Valor mínimo para saque é R$ 10,00.'); return; }
+        if (val > appState.balance) { showToast('Saldo insuficiente para este saque.'); return; }
+        if (!pixKey) { showToast('Informe uma chave PIX válida.'); return; }
+        appState.balance -= val;
+        syncGlobalUI();
+        showToast('Saque PIX de ' + formatBRL(val - (val * 0.0001)) + ' enviado!');
+      });
+
+      updateDepositUI();
+      updateWithdrawUI();
+      syncGlobalUI();
+    })();
+  </script>
+</body>
+</html>
